@@ -30,6 +30,6 @@ All pure logic is testable offline; Prefect only at the edges.
 - `vw_exchange_rates` only covers EUR/GBP/JPY for 2023-05-01..05-05 → 5 non-USD orders (110, 111, 115, 118, 120) have no rate and hit the assumed-USD fallback.
 
 ## Tooling
-- `uv` is the package manager (`pyproject.toml` + `uv.lock`). No `requirements.txt` — do not add one even though the assignment lists it.
+- `uv` is the package manager (`pyproject.toml` + `uv.lock`). `requirements.txt` is generated via `uv export --format requirements.txt -o requirements.txt` — do not edit it by hand.
 - Source DB `shopdata.db` is committed (`.gitignore` does not exclude `*.db`); never modify it — open read-only. Generated outputs `clean_customers.csv` / `clean_orders.csv` / `analytics.db` are untracked — do not `git add` them.
 - `exploration.sql` exists; `clv_report.sql` (Part 4 deliverable) is not yet created.
