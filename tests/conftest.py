@@ -10,8 +10,8 @@ import pytest
 def orders_frame() -> pd.DataFrame:
     return pd.DataFrame(
         {
-            "order_id": [101, 102, 103, 104, 105, 106, 107, 108],
-            "customer_id": [1, 2, 3, 4, 5, 3, 99, 6],
+            "order_id": [101, 102, 103, 104, 105, 106, 107, 108, 109],
+            "customer_id": [1, 2, 3, 4, 5, 3, 99, 6, 2],
             "order_date": [
                 "2023-05-01",
                 "2023-05-02",
@@ -21,10 +21,11 @@ def orders_frame() -> pd.DataFrame:
                 "2023-05-06",
                 "2023-05-09",
                 None,
+                "2023-05-07",
             ],
-            "total_amount": [10.0, 20.0, 30.0, 40.0, 50.0, -50.0, 100.0, 60.0],
-            "currency": ["USD", "EUR", "GBP", None, "JPY", "USD", "EUR", "USD"],
-            "status": ["COMPLETED"] * 8,
+            "total_amount": [10.0, 20.0, 30.0, 40.0, 50.0, -50.0, 100.0, 60.0, 0.0],
+            "currency": ["USD", "EUR", "GBP", None, "JPY", "USD", "EUR", "USD", "USD"],
+            "status": ["COMPLETED"] * 9,
         }
     )
 
@@ -33,7 +34,7 @@ def orders_frame() -> pd.DataFrame:
 def customers_frame() -> pd.DataFrame:
     return pd.DataFrame(
         {
-            "customer_id": [1, 1, 2, 2, 3, 4, 5, 6, 7, 8],
+            "customer_id": [1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 11],
             "full_name": [
                 "Alice Smith",
                 "Alice Smith",
@@ -45,6 +46,7 @@ def customers_frame() -> pd.DataFrame:
                 "Fiona Gallagher",
                 "George Costanza",
                 "Hannah Abbott",
+                "Iris West",
             ],
             "email": [
                 "alice@example.com",
@@ -57,6 +59,7 @@ def customers_frame() -> pd.DataFrame:
                 "fiona@example.com",
                 "george@vandelay.com",
                 None,
+                "   ",
             ],
             "phone": [
                 "+1 (555) 123-4567",
@@ -69,6 +72,7 @@ def customers_frame() -> pd.DataFrame:
                 "555-111-2222",
                 "(555) 333 4444",
                 None,
+                "555-0000",
             ],
             "signup_date": [
                 "2023-01-15",
@@ -81,6 +85,7 @@ def customers_frame() -> pd.DataFrame:
                 "2023-05-12",
                 "2023-06-15",
                 "2023-07-01",
+                "2023-07-15",
             ],
         }
     )
@@ -90,8 +95,8 @@ def customers_frame() -> pd.DataFrame:
 def rates_frame() -> pd.DataFrame:
     return pd.DataFrame(
         {
-            "currency": ["EUR", "EUR", "GBP"],
-            "date": ["2023-05-02", "2023-05-10", "2023-05-03"],
-            "rate_to_usd": [1.1, 1.2, 1.5],
+            "currency": ["JPY", "EUR", "GBP"],
+            "date": ["2023-05-02", "2023-05-02", "2023-05-03"],
+            "rate_to_usd": [0.0069, 1.1, 1.5],
         }
     )
