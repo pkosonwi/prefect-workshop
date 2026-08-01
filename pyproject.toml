@@ -7,10 +7,6 @@ requires-python = ">=3.12"
 dependencies = [
     "pandas>=3.0.5",
     "prefect>=3.8.1",
-]
-
-[dependency-groups]
-dev = [
     "pytest>=9.1.1",
 ]
 

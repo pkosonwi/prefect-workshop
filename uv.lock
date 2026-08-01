@@ -1236,10 +1236,6 @@ source = { virtual = "." }
 dependencies = [
     { name = "pandas" },
     { name = "prefect" },
-]
-
-[package.dev-dependencies]
-dev = [
     { name = "pytest" },
 ]
 
@@ -1247,10 +1243,8 @@ dev = [
 requires-dist = [
     { name = "pandas", specifier = ">=3.0.5" },
     { name = "prefect", specifier = ">=3.8.1" },
+    { name = "pytest", specifier = ">=9.1.1" },
 ]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.1.1" }]
 
 [[package]]
 name = "prometheus-client"
