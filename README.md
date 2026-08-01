@@ -1,3 +1,51 @@
+# Running the pipeline
+
+## Setup
+
+Option A — uv (recommended):
+
+```bash
+uv sync
+```
+
+Option B — venv + requirements.txt (`requirements.txt` is generated from `uv.lock` via `uv export --format requirements.txt`):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip3 install -r requirements.txt
+```
+
+## Run tests
+
+```bash
+.venv/bin/python -m pytest
+```
+
+Run a single test:
+
+```bash
+.venv/bin/python -m pytest tests/test_orders.py -k orphan
+```
+
+## Run the flow
+
+```bash
+.venv/bin/python -m pipeline
+```
+
+Outputs `clean_customers.csv`, `clean_orders.csv`, and `analytics.db`.
+
+## Prefect server (optional)
+
+Start the Prefect server to inspect flow runs and artifacts:
+
+```bash
+.venv/bin/prefect server start
+```
+
+With `PREFECT_API_URL` set, flow runs and artifacts land on the server (default UI at http://localhost:4200).
+
 # Findings
 
 ## Customer data
