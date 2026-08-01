@@ -19,7 +19,7 @@ All pure logic is testable offline; Prefect only at the edges.
 - Artifacts are lazy in Prefect 3.8: constructing `TableArtifact(...)` does nothing; you must call `.create()`. Use `TableArtifact` (records), not `MarkdownArtifact`.
 - NULLs: pandas stores `NaN` (float), never `None`, after `.map()`/merge. Guard with `pd.isna(...)`, not `is None`.
 - Dedup rule: `sort_values(..., na_position="first")` then `drop_duplicates(keep="last")` → most recent `signup_date` wins; equal dates keep the last row (most recent insert). Reset index after.
-- Missing exchange rate / currency → assume USD (assignment rule), and `warnings.warn` for **non-USD** fallbacks. Tests assert this with `pytest.warns`.
+- Missing exchange rate / currency → assume USD (assignment rule), and log a `WARNING` via the Prefect run logger (`get_run_logger()`) for **non-USD** fallbacks. The log lives in the `clean_orders` task body (not the pure functions, which run without a run context in tests); tests assert fallback records instead.
 - Docstrings are intentionally compact (one-liners). Don't expand them.
 - Commits: conventional style (`feat:`, `docs:`, `chore:`), feature branches off `master`, commit iteratively — the assignment grades commit history.
 

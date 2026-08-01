@@ -7,10 +7,8 @@ missing exchange rate -> assumed USD per the assignment.
 
 from __future__ import annotations
 
-import warnings
-
 import pandas as pd
-from prefect import task
+from prefect import get_run_logger, task
 from prefect.artifacts import TableArtifact
 
 __all__ = ["clean_orders"]
@@ -24,15 +22,6 @@ _FALLBACK_COLUMNS = [
     "total_amount",
     "currency",
     "usd_amount",
-]
-_PROBLEM_COLUMNS = [
-    "order_id",
-    "customer_id",
-    "order_date",
-    "total_amount",
-    "currency",
-    "status",
-    "issue",
 ]
 _REQUIRED_COLUMNS = ["order_id", "customer_id", "order_date", "total_amount", "currency"]
 
@@ -49,14 +38,6 @@ def _convert_to_usd(
     fallback = merged["rate_to_usd"].isna() & merged["currency"].notna() & (
         merged["currency"] != "USD"
     )
-
-    if fallback_ids := sorted(merged.loc[fallback, "order_id"]):
-        warnings.warn(
-            "Non-USD orders without a matching exchange rate assumed to be USD: "
-            + ", ".join(map(str, fallback_ids)),
-            UserWarning,
-            stacklevel=2,
-        )
 
     merged["usd_amount"] = (merged["total_amount"] * merged["rate_to_usd"].fillna(1.0)).round(2)
     return merged.drop(columns=["rate_to_usd"]), merged.loc[fallback, _FALLBACK_COLUMNS].to_dict(
@@ -125,6 +106,11 @@ def clean_orders(
 ) -> pd.DataFrame:
     """Drop non-positive orders, convert the rest to USD, and report problems."""
     result, fallback_records, problem_records = _clean_orders(orders, rates, customers)
+    if fallback_records:
+        get_run_logger().warning(
+            "Non-USD orders without a matching exchange rate assumed to be USD: %s",
+            ", ".join(str(r["order_id"]) for r in fallback_records),
+        )
     TableArtifact(
         key=_ARTIFACT_CONVERSION_KEY,
         description="Non-USD orders without a matching exchange rate (assumed USD)",

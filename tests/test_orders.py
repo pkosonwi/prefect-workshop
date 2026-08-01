@@ -45,11 +45,10 @@ def test_missing_currency_filled_to_usd(
     assert missing[0]["currency_resolved"] == "USD"
 
 
-def test_missing_rate_non_usd_falls_back_with_warning(
+def test_missing_rate_non_usd_falls_back(
     orders_frame: pd.DataFrame, rates_frame: pd.DataFrame, customers_frame: pd.DataFrame
 ) -> None:
-    with pytest.warns(UserWarning, match="105"):
-        cleaned, fallback, _ = _clean_orders(orders_frame, rates_frame, customers_frame)
+    cleaned, fallback, _ = _clean_orders(orders_frame, rates_frame, customers_frame)
 
     assert cleaned.loc[cleaned["order_id"] == 105, "usd_amount"].item() == 50.00
     assert [r["order_id"] for r in fallback] == [105, 107]
