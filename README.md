@@ -32,6 +32,16 @@ uv sync
 
 ### Run the flow
 
+> **Note:** the Prefect server must be running **before** you run the flow —
+> without it the flow fails to start (it cannot register the run or publish
+> artifacts via `PREFECT_API_URL`). Start it first:
+
+```bash
+uv run prefect server start
+```
+
+Then, in a second terminal:
+
 ```bash
 uv run pipeline.py
 ```
