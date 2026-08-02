@@ -10,3 +10,7 @@ wheels/
 .venv
 
 .pytest_cache
+# ETL outputs (generated each run)
+clean_customers.csv
+clean_orders.csv
+analytics.db
